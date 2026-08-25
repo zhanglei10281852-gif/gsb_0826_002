@@ -1,0 +1,30 @@
+listen: ":8080"
+state_file: "./athena_state.json"
+graceful_shutdown_timeout: 30s
+upstream_timeout: 30s
+max_idle_conns_per_host: 32
+
+logging:
+  level: "info"
+  format: "text"
+
+circuit_breaker:
+  failure_threshold: 5
+  cooldown: 30s
+  half_open_max_probes: 1
+  idle_ttl: 10m
+
+routes:
+  - name: "local-api"
+    host: ""
+    path_prefix: "/"
+    upstream: "http://127.0.0.1:9001"
+
+  - name: "local-ws"
+    host: ""
+    path_prefix: "/ws"
+    upstream: "ws://127.0.0.1:9002"
+
+  - name: "dynamic-proxy"
+    path_prefix: "/proxy/"
+    dynamic: true
