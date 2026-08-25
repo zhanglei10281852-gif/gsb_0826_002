@@ -1,0 +1,43 @@
+{
+  "listen": { "host": "127.0.0.1", "port": 8080 },
+  "adminPath": "/_proxy",
+  "logLevel": "info",
+  "routes": [
+    {
+      "type": "static",
+      "host": "api.example.local",
+      "pathPrefix": "/",
+      "target": "http://127.0.0.1:9001"
+    },
+    {
+      "type": "static",
+      "pathPrefix": "/users",
+      "target": "http://127.0.0.1:9002",
+      "stripPrefix": false
+    },
+    {
+      "type": "dynamic",
+      "pathPrefix": "/__up/",
+      "loopbackOnly": true
+    }
+  ],
+  "circuitBreaker": {
+    "failureThreshold": 5,
+    "openCooldownMs": 10000,
+    "idleTtlMs": 120000,
+    "sweepIntervalMs": 30000
+  },
+  "retry": {
+    "maxAttempts": 2,
+    "methods": ["GET", "HEAD", "OPTIONS"],
+    "maxBodyBufferBytes": 65536
+  },
+  "timeouts": {
+    "connectMs": 5000,
+    "headersMs": 15000,
+    "idleMs": 60000
+  },
+  "shutdown": {
+    "drainMs": 10000
+  }
+}
