@@ -1,0 +1,40 @@
+{
+  "listen_addr": ":8080",
+  "status_addr": "",
+  "shutdown_timeout": "10s",
+  "upstream_timeout": "30s",
+  "breaker": {
+    "failure_threshold": 3,
+    "cooldown": "5s"
+  },
+  "retry": {
+    "max_attempts": 2
+  },
+  "registry": {
+    "max_dynamic_targets": 1024,
+    "idle_ttl": "10m",
+    "sweep_interval": "30s"
+  },
+  "routes": [
+    {
+      "name": "api",
+      "hosts": ["api.local"],
+      "path_prefix": "/api/",
+      "strip_prefix": true,
+      "upstreams": ["http://127.0.0.1:9001", "http://127.0.0.1:9002"]
+    },
+    {
+      "name": "ws",
+      "path_prefix": "/ws/",
+      "upstreams": ["http://127.0.0.1:9100"]
+    },
+    {
+      "name": "dyn",
+      "path_prefix": "/dyn/",
+      "dynamic": {
+        "schemes": ["http"],
+        "loopback_only": true
+      }
+    }
+  ]
+}
