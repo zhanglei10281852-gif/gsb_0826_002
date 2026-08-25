@@ -1,0 +1,17 @@
+{
+  "name": "odysseus-proxy",
+  "version": "1.0.0",
+  "description": "High-reliability streaming reverse proxy (HTTP + WebSocket) with per-target circuit breaking, zero runtime dependencies.",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "odysseus-proxy": "bin/proxy.js"
+  },
+  "scripts": {
+    "start": "node bin/proxy.js",
+    "test": "node --test test/routing.test.js test/streaming.test.js test/websocket.test.js test/breaker.test.js test/retry.test.js test/reclaim.test.js test/shutdown.test.js"
+  },
+  "license": "MIT"
+}
