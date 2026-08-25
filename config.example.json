@@ -1,0 +1,64 @@
+{
+  "server": { "host": "127.0.0.1", "port": 8080 },
+  "admin": { "host": "127.0.0.1", "port": 8081 },
+  "logLevel": "info",
+
+  "breaker": {
+    "failureThreshold": 5,
+    "cooldownMs": 5000,
+    "halfOpenMaxProbes": 1,
+    "successThreshold": 1
+  },
+
+  "registry": {
+    "maxTargets": 1000,
+    "idleTtlMs": 300000,
+    "gcIntervalMs": 60000
+  },
+
+  "retry": {
+    "maxRetries": 2,
+    "baseDelayMs": 50,
+    "maxDelayMs": 1000,
+    "retryableMethods": ["GET", "HEAD", "OPTIONS", "DELETE", "PUT"]
+  },
+
+  "proxy": {
+    "connectTimeoutMs": 3000,
+    "upstreamTimeoutMs": 30000
+  },
+
+  "routes": [
+    {
+      "id": "api-static",
+      "match": { "host": "api.localhost", "pathPrefix": "/" },
+      "target": "http://127.0.0.1:9001"
+    },
+    {
+      "id": "ws-static",
+      "match": { "pathPrefix": "/ws" },
+      "target": "http://127.0.0.1:9002"
+    },
+    {
+      "id": "tenant-dynamic-header",
+      "match": { "pathPrefix": "/tenant" },
+      "resolve": {
+        "kind": "header",
+        "name": "x-tenant",
+        "map": {
+          "blue": "http://127.0.0.1:9003",
+          "green": "http://127.0.0.1:9004"
+        }
+      }
+    },
+    {
+      "id": "port-dynamic-path",
+      "match": { "pathPrefix": "/svc" },
+      "resolve": {
+        "kind": "pathSegment",
+        "index": 0,
+        "template": "http://127.0.0.1:{value}"
+      }
+    }
+  ]
+}
